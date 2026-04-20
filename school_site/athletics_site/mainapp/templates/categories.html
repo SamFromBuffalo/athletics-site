@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lowell & Finch Academy - Categories & Trophies</title>
+    {% load static %}
+    <img src="{% static 'school_nobg_logo.png' %}" class="logo" alt="Lowell & Finch Academy Logo">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<header>
+    <img src="{% static 'school_nobg_logo.png' %}" class="logo" alt="Lowell & Finch Academy Logo">
+    <h1>Lowell & Finch Academy</h1>
+    <p>Sports Categories and Trophies</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/leaders/">House Leaders</a>
+    <a href="/categories/">Categories & Trophies</a>
+    <a href="/facility/">Facilities & Schedule</a>
+    <a href="/query/">Contact</a>
+</nav>
+
+<div class="container">
+    <h2>SportsCategories Table</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Category ID</th>
+            <th>Category Name</th>
+            <th>Grade Range Junior</th>
+            <th>Grade Range Senior</th>
+        </tr>
+        {% for c in categories %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.CategoryID }}</td>
+            <td>{{ c.CategoryName }}</td>
+            <td>{{ c.GradeRangeJunior }}</td>
+            <td>{{ c.GradeRangeSenior }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>CategoryIncharge Table</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>InCharge Green</th>
+            <th>InCharge Pink</th>
+            <th>InCharge Blue</th>
+            <th>InCharge Gold</th>
+            <th>Faculty Incharge</th>
+        </tr>
+        {% for i in incharges %}
+        <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.category.CategoryName }}</td>
+            <td>{{ i.InChargeGreen }}</td>
+            <td>{{ i.InChargePink }}</td>
+            <td>{{ i.InChargeBlue }}</td>
+            <td>{{ i.InChargeGold }}</td>
+            <td>{{ i.FacultyIncharge }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Trophies Table</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Trophy</th>
+        </tr>
+        {% for t in trophies %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.Trophy }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>HIDInfo Table</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>House Name</th>
+            <th>Alternate House Name</th>
+        </tr>
+        {% for h in hidinfo %}
+        <tr>
+            <td>{{ h.id }}</td>
+            <td>{{ h.HouseName }}</td>
+            <td>{{ h.HouseNameAlt }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Trophy-HIDInfo Intermediate Table</h2>
+    <p>
+        This table shows the Many-to-Many relationship between Trophies and HIDInfo.
+    </p>
+    <table>
+        <tr>
+            <th>Trophy ID</th>
+            <th>Trophy Name</th>
+            <th>HIDInfo ID</th>
+            <th>House Name</th>
+            <th>Alternate House Name</th>
+        </tr>
+        {% for t in trophies %}
+            {% for h in t.houses.all %}
+            <tr>
+                <td>{{ t.id }}</td>
+                <td>{{ t.Trophy }}</td>
+                <td>{{ h.id }}</td>
+                <td>{{ h.HouseName }}</td>
+                <td>{{ h.HouseNameAlt }}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+    </table>
+</div>
+
+<footer>
+    <p>© 2026 Lowell & Finch Academy</p>
+</footer>
+
+</body>
+</html>

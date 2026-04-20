@@ -1,0 +1,96 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f6f9;
+}
+
+/* HEADER */
+header {
+    background: url('https://images.unsplash.com/photo-1509062522246-3755977927d7') center/cover;
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+/* NAVBAR */
+nav {
+    background-color: #f4c542;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+/* CONTENT */
+.container {
+    padding: 20px;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    background-color: white;
+}
+
+th {
+    background-color: #1e3a5f;
+    color: white;
+}
+
+td {
+    text-align: center;
+    padding: 10px;
+}
+
+/* HOUSE COLORS */
+.green { background-color: #d4edda; }
+.pink { background-color: #f8d7da; }
+.blue { background-color: #d1ecf1; }
+.gold { background-color: #fff3cd; }
+
+/* CARDS */
+.card {
+    display: inline-block;
+    width: 22%;
+    margin: 1%;
+    padding: 15px;
+    color: black;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    background-color: #1e3a5f;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+header {
+    position: relative;
+}
+
+/* LOGO TOP RIGHT */
+.logo {
+    position: absolute;
+    top: 15px;
+    right: 40px;
+    width: 100px;
+    height: auto;
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+}

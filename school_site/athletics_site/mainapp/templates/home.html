@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lowell & Finch Academy - Home</title>
+    {% load static %}
+    <img src="{% static 'school_nobg_logo.png' %}" class="logo" alt="Lowell & Finch Academy Logo">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<header>
+    <img src="{% static 'school_nobg_logo.png' %}" class="logo" alt="Lowell & Finch Academy Logo">
+    <h1>Lowell & Finch Academy</h1>
+    <p>Excellence in Athletics, Leadership, and Tradition</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/leaders/">House Leaders</a>
+    <a href="/categories/">Categories & Trophies</a>
+    <a href="/facility/">Facilities & Schedule</a>
+    <a href="/query/">Contact</a>
+</nav>
+
+<div class="container">
+    <h2>Welcome to Lowell & Finch Academy</h2>
+    <p>
+        Lowell & Finch Academy is proud of its rich athletic tradition and strong house system.
+        Our four houses — Lotus, Rose, Lavender, and Daffodil — compete across a variety of sports
+        while building teamwork, leadership, and school spirit.
+    </p>
+
+    <div class="house-cards">
+        <div class="card green">Lotus House (Green)</div>
+        <div class="card pink">Rose House (Pink)</div>
+        <div class="card blue">Lavender House (Blue)</div>
+        <div class="card gold">Daffodil House (Gold)</div>
+    </div>
+
+    <h2>HouseInfo Table</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>House ID</th>
+            <th>Established</th>
+            <th>House Name</th>
+            <th>Alternate Name</th>
+            <th>House Office</th>
+            <th>Location</th>
+            <th>Building</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+        {% for h in houses %}
+        <tr>
+            <td>{{ h.id }}</td>
+            <td>{{ h.HouseID }}</td>
+            <td>{{ h.HouseEstd }}</td>
+            <td>{{ h.HouseName }}</td>
+            <td>{{ h.HouseNameAlt }}</td>
+            <td>{{ h.HouseOffice }}</td>
+            <td>{{ h.Location }}</td>
+            <td>{{ h.Building }}</td>
+            <td>{{ h.Phone }}</td>
+            <td>{{ h.Email }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>HouseInfoAlt Table</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Linked House</th>
+            <th>House Name</th>
+            <th>Alternate Phone</th>
+            <th>Alternate Email</th>
+        </tr>
+        {% for h in houses_alt %}
+        <tr>
+            <td>{{ h.id }}</td>
+            <td>{{ h.house.HouseName }}</td>
+            <td>{{ h.HouseName }}</td>
+            <td>{{ h.AltPhone }}</td>
+            <td>{{ h.AltEmail }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<footer>
+    <p>© 2026 Lowell & Finch Academy</p>
+</footer>
+
+</body>
+</html>

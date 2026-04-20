@@ -1,0 +1,2 @@
+CREATE DATABASE athletics_db;
+SHOW DATABASES;
